@@ -20856,5 +20856,126 @@
     "Data di caricamento": "05/12/2026",
     "Nome originale video": "GP012538",
     "Durata": "10:47"
+  },
+  {
+    "Nome": "Giro in moto Locci 1 1/2 07/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/2CYrXVl72As",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2540.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci 1 2/2 07/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/kFoIRAnlldg",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GP012540.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 1 visuale Locci 1/3 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/aerYZyX_SxE",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2541.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 1 visuale Locci 2/3 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/pOLq5O9Hv-Y",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GP012541.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 1 visuale Locci 3/3 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/zPJPSxqVV1k",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GP022541.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 2 visuale Locci 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/fP5aalzKbCQ",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2542.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 3 visuale Locci 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/y5mRxIt3OSg",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2543.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Locci e Gili problema freno trial Gas Gas 280 visuale Locci 1/2 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/DiPoHTUcZzg",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2544.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Locci e Gili problema freno trial Gas Gas 280 visuale Locci 2/2 07/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/y9cVgVijtlo",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GP012544.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci 2 1/2 07/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/gQE_B5JK1AY",
+    "Data": "07/12/2026",
+    "Data di caricamento": "07/12/2026",
+    "Nome originale video": "GOPR2545.MP4",
+    "Durata": ""
+  },
+  {
+    "Nome": "Giro in moto Locci 2 2/2 07/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "",
+    "Data": "07/12/2026",
+    "Data di caricamento": "08/12/2026",
+    "Nome originale video": "GP012545.MP4",
+    "Durata": ""
   }
 ]
