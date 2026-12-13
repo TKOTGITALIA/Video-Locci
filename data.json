@@ -21010,5 +21010,71 @@
     "Data di caricamento": "12/12/2026",
     "Nome originale video": "GP012547.MP4",
     "Durata": "4:43"
+  },
+  {
+    "Nome": "Giro in moto Locci 1 13/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/gkfFN97KcAI",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2548.MP4",
+    "Durata": "9:18"
+  },
+  {
+    "Nome": "Giro in moto Locci 2 13/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/2CEgT9pyIrs",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2549.MP4",
+    "Durata": "9:23"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 1 visuale Locci 13/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/M7PhGhPWENc",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2550.MP4",
+    "Durata": "10:45"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 2 visuale Locci 13/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/eE6eQCFI0KQ",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2551.MP4",
+    "Durata": "8:01"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 3 visuale Locci 13/12/2026 (parzialmente perso)",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/uyWjbTmjT7g",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2552.MP4",
+    "Durata": "1:51"
+  },
+  {
+    "Nome": "Giro in moto Locci 3 13/12/2026 (parzialmente perso)",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/3fccNVBztvQ",
+    "Data": "13/12/2026",
+    "Data di caricamento": "13/12/2026",
+    "Nome originale video": "GOPR2553.MP4",
+    "Durata": "1:04"
   }
 ]
