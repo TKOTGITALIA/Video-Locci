@@ -441,7 +441,6 @@
     "Album": "Video Fabio",
     "Link": "U2FsdGVkX1/MwfI9q5Ubs8A642f4+AF+WJ+sOtvmhNEoh8zNytpR0nFCxj+5LkQp",
     "Data di caricamento": "12/12/2025",
-    "Caricamento": "Completato",
     "Nome originale video": "DJI_0015.MP4",
     "Visuale": "/",
     "Fotogrammi": "/",
@@ -15398,46 +15397,34 @@
   {
     "Nome": "Giro in moto Locci e Verlezza 2 visuale Locci 1/2 07/08/2026",
     "Link": "https://www.youtube.com/watch?v=A1QgBdo7e68",
-    "Persone": [
-      "Locci",
-      "Verlezza"
-    ],
+    "Persone": ["Locci","Verlezza"],
     "Data": "07/08/2026",
     "Visuale": "Locci",
     "Album": "Locci e Verlezza",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "12:16"
   },
   {
     "Nome": "Giro in moto Locci e Verlezza 2 visuale Locci 2/2 07/08/2026",
     "Link": "https://www.youtube.com/watch?v=lw17dzTA5sE",
-    "Persone": [
-      "Locci",
-      "Verlezza"
-    ],
+    "Persone": ["Locci","Verlezza"],
     "Data": "07/08/2026",
     "Visuale": "Locci",
     "Album": "Locci e Verlezza",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "3:54"
   },
   {
     "Nome": "Giro in moto Locci e Verlezza 3 visuale Locci 07/08/2026",
     "Link": "https://www.youtube.com/watch?v=E-sStGGZHE8",
-    "Persone": [
-      "Locci",
-      "Verlezza"
-    ],
+    "Persone": ["Locci","Verlezza"],
     "Data": "07/08/2026",
     "Visuale": "Locci",
     "Album": "Locci e Verlezza",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "5:06"
   },
   {
@@ -15452,7 +15439,6 @@
     "Album": "Locci e Verlezza",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "8:47"
   },
   {
@@ -15464,7 +15450,6 @@
     "Album": "Locci",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "6:56"
   },
   {
@@ -15476,7 +15461,6 @@
     "Album": "Locci",
     "Nome originale video": "/",
     "Data di caricamento": "",
-    "Caricamento": "Completato",
     "Durata": "8:43"
   },
   {
@@ -21208,5 +21192,104 @@
     "Data di caricamento": "27/12/2026",
     "Nome originale video": "GP012559.MP4",
     "Durata": "1:19"
+  },
+  {
+    "Nome": "Giro in moto Locci 1 1/2 28/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/QCLyq2woAOk",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GOPR2560.MP4",
+    "Durata": "12:07"
+  },
+  {
+    "Nome": "Giro in moto Locci 1 2/2 28/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/RGs_tbI1R8c",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GP012560.MP4",
+    "Durata": "5:19"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 1 visuale Locci 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/Z2jdHtKb1ug",
+    "Data": "28/12/2026",
+    "Data di caricamento": "",
+    "Nome originale video": "GOPR2561.MP4",
+    "Durata": "8:29"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 2 visuale Locci 1/2 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/_2n6Ss34sqs",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GOPR2562.MP4",
+    "Durata": "12:00"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 2 visuale Locci 2/2 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/G-X1PmMVYYY",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GP012562.MP4",
+    "Durata": "10:37"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 3 visuale Locci 1/3 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/t7Ks4lVt4X4",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GOPR2563.MP4",
+    "Durata": "12:32"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 3 visuale Locci 2/3 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/yfPtjLvwevk",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GP012563.MP4",
+    "Durata": "12:03"
+  },
+  {
+    "Nome": "Giro in moto Locci e Gili 3 visuale Locci 3/3 28/12/2026",
+    "Persone": ["Locci","Gili"],
+    "Album": "Locci e Gili",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/KP02IC5TuB0",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GP022563.MP4",
+    "Durata": "2:25"
+  },
+  {
+    "Nome": "Giro in moto Locci 2 28/12/2026",
+    "Persone": "Locci",
+    "Album": "Locci",
+    "Visuale": "Locci",
+    "Link": "https://youtu.be/K7EoF7iKQ8Y",
+    "Data": "28/12/2026",
+    "Data di caricamento": "28/12/2026",
+    "Nome originale video": "GOPR2564.MP4",
+    "Durata": "9:50"
   }
 ]
