@@ -128,7 +128,7 @@ function fixDropboxUrl(url) {
 
 async function loadGallery() {
     try {
-        const response = await fetch('data.json?v=1.13');
+        const response = await fetch('data.json?v=1.14');
         allVideos = await response.json();
         allVideos.reverse();
 
@@ -146,7 +146,7 @@ async function loadGallery() {
 
 function renderPeople(videos) {
     const container = document.getElementById('people-albums');
-    const hiddenPeople = ["Fava", "Itallo", "Gioele", "Minetto", "Diego Lavo"];
+    const hiddenPeople = ["Fava", "Itallo", "Gioele", "Minetto", "Diego Lavornia", "Zano"];
     let counts = {};
     let otherCounts = {};
 
@@ -234,8 +234,12 @@ function renderMonthsAndYears(videos) {
         '<div id="days-container" class="filter-row" style="margin-top: 8px; display: none;"></div>';
 }
 
+let extraAlbumsAperti = false;
+
 function renderAlbums(videos) {
     const container = document.getElementById('collection-albums');
+    if (!container) return;
+
     let counts = {};
     
     videos.filter(v => v.Album !== "Video Fabio").forEach(v => {
@@ -245,28 +249,61 @@ function renderAlbums(videos) {
 
     let albumsSorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     
-    const specialKeys = ["Timelapse", "Carnevale di Ivrea", "Altro"];
-    let mainAlbums = albumsSorted.filter(a => !specialKeys.includes(a));
-    let specialAlbums = specialKeys.filter(a => counts[a]);
+    const albumDaNascondere = [
+        "Locci e Noemina", 
+        "Locci, Verlezza e Zano",
+        "Locci, Verlezza e Vairetto",
+        "Timelapse", 
+        "Carnevale di Ivrea", 
+        "Altro"
+    ];
 
-    let html = '<div style="margin-bottom: 6px; display: flex; align-items: center; gap: 10px;"><strong>Album:</strong>' + 
-        `<button class="album-btn" onclick="resetFilters()"><strong>Tutti i video</strong> (${allVideos.filter(v => v.Album !== "Video Fabio").length})</button></div>` + 
-        '<div class="filter-row">' +
-        mainAlbums.map(a => 
-            `<button class="album-btn" onclick="filterByAlbum('${a}')">${a} (${counts[a]})</button>`
-        ).join('') +
-        '</div>';
+    let mainAlbums = albumsSorted.filter(a => !albumDaNascondere.includes(a));
+    let extraAlbums = albumDaNascondere.filter(a => counts[a]);
 
-    if (specialAlbums.length > 0) {
-        html += '<div class="filter-row" style="margin-top: 8px;">' +
-            specialAlbums.map(a => 
-                `<button class="album-btn" onclick="filterByAlbum('${a}')">${a} (${counts[a]})</button>`
-            ).join('') +
-            '</div>';
-    }
+    const totaleGoPro = allVideos.filter(v => v.Album !== "Video Fabio").length;
+
+    let html = `
+        <div style="margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <strong>Album:</strong>
+            <button class="album-btn" onclick="resetFilters()">
+                <strong>Tutti i video</strong> (${totaleGoPro})
+            </button>
+        </div>
+
+        <!-- Prima riga: Album sempre visibili + Tasto "Altro" -->
+        <div class="filter-row">
+            ${mainAlbums.map(a => `<button class="album-btn" onclick="filterByAlbum('${a}')">${a} (${counts[a]})</button>`).join('')}
+            ${extraAlbums.length > 0 ? `
+                <button class="album-btn" onclick="toggleExtraAlbums()">
+                    Altro <span id="freccia-album">${extraAlbumsAperti ? '▴' : '▾'}</span>
+                </button>
+            ` : ''}
+        </div>
+
+        <!-- Seconda riga: Album nascosti (compaiono esattamente sotto) -->
+        ${extraAlbums.length > 0 ? `
+            <div id="extra-albums-container" class="filter-row" style="margin-top: 8px; display: ${extraAlbumsAperti ? 'flex' : 'none'};">
+                ${extraAlbums.map(a => `<button class="album-btn" onclick="filterByAlbum('${a}')">${a} (${counts[a]})</button>`).join('')}
+            </div>
+        ` : ''}
+    `;
 
     container.innerHTML = html;
 }
+
+window.toggleExtraAlbums = () => {
+    extraAlbumsAperti = !extraAlbumsAperti;
+    const extraContainer = document.getElementById('extra-albums-container');
+    const freccia = document.getElementById('freccia-album');
+    
+    if (extraContainer) {
+        extraContainer.style.display = extraAlbumsAperti ? 'flex' : 'none';
+    }
+    if (freccia) {
+        freccia.textContent = extraAlbumsAperti ? '▴' : '▾';
+    }
+};
 
 function renderVisuals(videos) {
     const container = document.getElementById('visual-albums');
@@ -620,21 +657,36 @@ window.openModal = (index) => {
     const fovVideo = (v.FOV !== undefined && v.FOV !== '') ? v.FOV : 'Wide';
     const durataVideo = v.Durata || '/';
     const caricatoSu = v["Caricato su"] || 'Youtube';
+    const nomeOriginale = v["Nome originale video"] || '';
+
+    const isFoto = /\.(jpg|jpeg|png|webp|gif)($|\?)/i.test(realLink) || 
+                   /\.(jpg|jpeg|png|webp|gif)$/i.test(nomeOriginale.trim());
+
+    const labelPulsante = isFoto ? 'Guarda Foto' : 'Guarda Video';
 
     const watchYoutubeBtnHtml = (realLink && realLink !== "/")
-        ? `<a href="${realLink}" target="_blank" class="watch-link" style="margin-bottom: 12px;">Guarda Video</a>`
+        ? `<a href="${realLink}" target="_blank" class="watch-link" style="margin-bottom: 12px;">${labelPulsante}</a>`
         : '';
 
     const shareBtnHtml = (realLink && realLink !== "/" && v.Album !== "Video Fabio")
-        ? `<button class="share-btn" onclick="copiaLink('${realLink}', this)">Clicca qui per ottenere il link per condividere il video</button>`
+        ? `<button class="share-btn" onclick="copiaLink('${realLink}', this)">Clicca qui per ottenere il link per condividere ${isFoto ? 'la foto' : 'il video'}</button>`
         : '';
 
     let previewContent = '';
-    if (videoId) {
+    if (isFoto) {
+        previewContent = `
+            <img src="${realLink}" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.onerror=null; this.src='${fallbackUrl}';" 
+                 class="modal-thumbnail-large" 
+                 style="width: 100%; max-height: 500px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto;"
+                 alt="${v.Nome}">
+        `;
+    } else if (videoId) {
         previewContent = `
             <iframe src="https://www.youtube.com/embed/${videoId}" 
                 title="${v.Nome}" 
-                frameborder="0" 
+                style="width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; display: block; border: none;"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                 allowfullscreen>
             </iframe>
@@ -649,6 +701,7 @@ window.openModal = (index) => {
     } else {
         previewContent = `
             <img src="${realLink || fallbackUrl}" 
+                 referrerpolicy="no-referrer"
                  onerror="this.onerror=null; this.src='${fallbackUrl}';" 
                  class="modal-thumbnail-large" 
                  alt="${v.Nome}">
@@ -679,7 +732,7 @@ window.openModal = (index) => {
             <p><strong>Durata:</strong> ${durataVideo}</p>
             <p><strong>Data caricamento:</strong> ${v["Data di caricamento"] || '/'}</p>
             <p><strong>Caricato su:</strong> ${caricatoSu}</p>
-            <p><strong>Nome originale video:</strong> ${v["Nome originale video"] || '/'}</p>
+            <p><strong>Nome originale video:</strong> ${nomeOriginale || '/'}</p>
         </div>
 
         <hr>
@@ -1086,7 +1139,8 @@ function aggiornaPulsantiSezione() {
         { id: 'gopro', label: 'Video della GoPro' },
         { id: 'fabio', label: 'File di Fabio' },
         { id: 'drone', label: 'Drone' },
-        { id: 'gta', label: 'Leak di GTA VI' }
+        { id: 'gta', label: 'Leak di GTA VI' },
+        { id: 'gta5', label: 'Foto GTA 5' }
     ];
 
     container.innerHTML = sezioni
@@ -1168,6 +1222,12 @@ async function cambiaSezione(nuovaSezione) {
         if (fileContainer) { fileContainer.style.display = 'none'; fileContainer.innerHTML = ''; }
         aggiornaPulsantiSezione();
         await mostraLeakGTA();
+    } else if (nuovaSezione === 'gta5') {
+        if (sezioniFiltri) sezioniFiltri.style.display = 'none';
+        if (periodiContainer) { periodiContainer.style.display = 'block'; periodiContainer.innerHTML = ''; }
+        if (fileContainer) { fileContainer.style.display = 'none'; fileContainer.innerHTML = ''; }
+        aggiornaPulsantiSezione();
+        await mostraFotoGTA5();
     }
 }
 
@@ -1307,6 +1367,281 @@ function apriModalDrone(index) {
 
     modal.style.display = "block";
     document.body.classList.add('modal-open');
+}
+
+let gta5PhotosList = [];
+let ordineGTA5RecentePrima = leggiOrdineGTA5Salvato();
+
+function normalizzaFotoGTA5(item) {
+    const posizione = (item.Posizione && String(item.Posizione).trim()) || '/';
+    const titoloRaw = item.Titolo && String(item.Titolo).trim();
+    const titolo = titoloRaw || (posizione !== '/' ? posizione : 'Foto GTA 5');
+    const branoRaw = item.Brano && String(item.Brano).trim();
+    const brano = (branoRaw === '/' || branoRaw === '/ ')
+        ? ''
+        : (branoRaw || "Nessun Brano");
+
+    const rawCinematografica = item.FotoCinematografica !== undefined
+        ? item.FotoCinematografica
+        : item["Foto Cinematografica"];
+    const isCinematografica = rawCinematografica === true ||
+        String(rawCinematografica).toLowerCase() === 'true';
+    const tipo = isCinematografica ? "Cinematografica" : "Normale";
+
+    return {
+        Titolo: titolo,
+        Creato: item.Creato || '/',
+        Posizione: posizione,
+        Brano: brano,
+        FotoCinematografica: isCinematografica,
+        Tipo: tipo,
+        Piattaforma: item.Piattaforma || 'PS4',
+        Link: fixDropboxUrl((item.Link || item.Url || '').trim())
+    };
+}
+
+async function mostraFotoGTA5() {
+    const container = document.getElementById('video-container');
+    if (container) {
+        container.innerHTML = '<p style="text-align:center; width:100%;">Caricamento foto GTA 5 in corso...</p>';
+    }
+
+    try {
+        const response = await fetch('data4.json?v=' + Date.now());
+        const rawData = await response.json();
+        gta5PhotosList = (Array.isArray(rawData) ? rawData : []).map(normalizzaFotoGTA5);
+        renderizzaFotoGTA5(gta5PhotosList);
+        return true;
+    } catch (error) {
+        console.error("Errore nel caricamento di data4.json:", error);
+        if (container) {
+            container.innerHTML = '<p style="text-align:center; width:100%;">Errore nel caricamento delle foto di GTA 5.</p>';
+        }
+        return false;
+    }
+}
+
+function estraiAnnoGTA5(creatoStr) {
+    if (!creatoStr || typeof creatoStr !== 'string') return 'Senza Data';
+    const soloData = creatoStr.trim().split(' ')[0];
+    const parti = soloData.split('/');
+    if (parti.length < 3) return 'Senza Data';
+    const anno = parti[2].trim();
+    return anno || 'Senza Data';
+}
+
+function parseDataOraGTA5(creatoStr) {
+    if (!creatoStr || typeof creatoStr !== 'string') return null;
+
+    const partiPrincipali = creatoStr.trim().split(/\s+/);
+    const dataParti = (partiPrincipali[0] || '').split('/');
+    if (dataParti.length < 3) return null;
+
+    const giorno = parseInt(dataParti[0], 10);
+    const mese = parseInt(dataParti[1], 10) - 1;
+    const anno = parseInt(dataParti[2], 10);
+
+    if (Number.isNaN(giorno) || Number.isNaN(mese) || Number.isNaN(anno)) {
+        return null;
+    }
+
+    const oraParti = (partiPrincipali[1] || '00:00:00').split(':');
+    const ore = parseInt(oraParti[0] || '0', 10);
+    const minuti = parseInt(oraParti[1] || '0', 10);
+    const secondi = parseInt(oraParti[2] || '0', 10);
+
+    const dataObj = new Date(
+        anno,
+        mese,
+        giorno,
+        Number.isNaN(ore) ? 0 : ore,
+        Number.isNaN(minuti) ? 0 : minuti,
+        Number.isNaN(secondi) ? 0 : secondi
+    );
+
+    return dataObj.getTime();
+}
+
+window.cambiaOrdineGTA5 = () => {
+    ordineGTA5RecentePrima = !ordineGTA5RecentePrima;
+    salvaOrdineGTA5(ordineGTA5RecentePrima);
+    renderizzaFotoGTA5(gta5PhotosList);
+};
+
+function renderizzaControlloOrdineGTA5() {
+    const etichettaOrdine = ordineGTA5RecentePrima
+        ? "Dal più recente al più vecchio"
+        : "Dal più vecchio al più recente";
+
+    const coloreTrack = "#555555";
+    const posizioneThumb = ordineGTA5RecentePrima ? "translateX(22px)" : "translateX(0px)";
+
+    return `
+        <div id="gta5-ordine-wrapper" style="width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+            <span style="font-weight: 600;">Ordine:</span>
+            <button type="button"
+                    role="switch"
+                    aria-checked="${ordineGTA5RecentePrima}"
+                    aria-label="Ordine"
+                    onclick="cambiaOrdineGTA5()"
+                    style="position: relative; width: 46px; height: 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: ${coloreTrack}; cursor: pointer; padding: 2px; transition: background 0.2s ease, border-color 0.2s ease; flex-shrink: 0;">
+                <span style="display: block; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transform: ${posizioneThumb}; transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span>
+            </button>
+            <span id="gta5-ordine-stato" style="padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.9rem;">${etichettaOrdine}</span>
+        </div>
+    `;
+}
+
+function renderizzaFotoGTA5(items) {
+    const container = document.getElementById('video-container');
+    if (!container) return;
+
+    const periodiContainer = document.getElementById('periodi-container');
+    if (periodiContainer) {
+        periodiContainer.style.display = 'block';
+        periodiContainer.innerHTML = renderizzaControlloOrdineGTA5();
+    }
+
+    if (!items || items.length === 0) {
+        container.innerHTML = '<p style="text-align:center; width:100%;">Nessuna foto di GTA 5 trovata.</p>';
+        return;
+    }
+
+    const fallbackImg = "https://img.youtube.com/vi/00000000000/hqdefault.jpg";
+
+    const elementiOrdinati = items
+        .map((item, index) => ({
+            item,
+            originalIndex: index,
+            timestamp: parseDataOraGTA5(item.Creato)
+        }))
+        .sort((a, b) => {
+            if (a.timestamp === null && b.timestamp === null) return a.originalIndex - b.originalIndex;
+            if (a.timestamp === null) return 1;
+            if (b.timestamp === null) return -1;
+            if (a.timestamp !== b.timestamp) {
+                return ordineGTA5RecentePrima
+                    ? (b.timestamp - a.timestamp)
+                    : (a.timestamp - b.timestamp);
+            }
+            return a.originalIndex - b.originalIndex;
+        });
+
+    const gruppi = {};
+    const chiaviAnni = [];
+
+    elementiOrdinati.forEach(({ item, originalIndex }) => {
+        const anno = estraiAnnoGTA5(item.Creato);
+        if (!gruppi[anno]) {
+            gruppi[anno] = [];
+            chiaviAnni.push(anno);
+        }
+        gruppi[anno].push({ item, originalIndex });
+    });
+
+    chiaviAnni.sort((a, b) => {
+        if (a === 'Senza Data') return 1;
+        if (b === 'Senza Data') return -1;
+        return ordineGTA5RecentePrima
+            ? (parseInt(b, 10) - parseInt(a, 10))
+            : (parseInt(a, 10) - parseInt(b, 10));
+    });
+
+    const sezioniHtml = chiaviAnni.map(anno => {
+        const cardsHtml = gruppi[anno].map(({ item, originalIndex }) => `
+            <div class="video-card" onclick="apriModalGTA5(${originalIndex})" style="cursor: pointer; min-width: 0; height: fit-content; align-self: start; box-sizing: border-box;">
+                <div class="thumbnail-container" style="position: relative; width: 100%; overflow: hidden;">
+                    <img src="${item.Link || fallbackImg}"
+                         alt="${item.Titolo}"
+                         class="video-thumbnail"
+                         referrerpolicy="no-referrer"
+                         onerror="this.onerror=null; this.src='${fallbackImg}';"
+                         style="width: 100%; display: block;">
+                </div>
+                <div class="video-title-main" style="margin-bottom: 0; padding-bottom: 0;">${item.Titolo}</div>
+            </div>
+        `).join('');
+
+        return `
+            <div class="month-section" style="grid-column: 1 / -1; width: 100%; max-width: 100%; box-sizing: border-box; margin-bottom: 18px;">
+                <h2 class="month-title" style="font-size: 1.3rem; margin: 12px 0 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 6px;">${anno}</h2>
+                <div class="video-grid" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; width: 100%; max-width: 100%; box-sizing: border-box;">
+                    ${cardsHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    container.innerHTML = sezioniHtml;
+}
+
+window.apriModalGTA5 = (index) => {
+    const item = gta5PhotosList[index];
+    if (!item) return;
+
+    const modal = document.getElementById('video-modal');
+    const modalBody = document.getElementById('modal-body');
+    const fallbackImg = "https://img.youtube.com/vi/00000000000/hqdefault.jpg";
+
+    const watchBtnHtml = item.Link
+        ? `<a href="${item.Link}" target="_blank" class="watch-link" style="margin-bottom: 12px;">Guarda Foto</a>`
+        : '';
+
+    const shareBtnHtml = item.Link
+        ? `<button class="share-btn" onclick="copiaLink('${item.Link}', this)">Clicca qui per ottenere il link per condividere la foto</button>`
+        : '';
+
+    modalBody.innerHTML = `
+        <div class="modal-video-wrapper">
+            <img src="${item.Link || fallbackImg}"
+                 alt="${item.Titolo}"
+                 referrerpolicy="no-referrer"
+                 onerror="this.onerror=null; this.src='${fallbackImg}';"
+                 class="modal-thumbnail-large"
+                 style="width: 100%; max-height: 500px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto;">
+        </div>
+
+        ${watchBtnHtml}
+        ${shareBtnHtml}
+
+        <div class="info-section">
+            <h4>Informazioni foto</h4>
+            <p><strong>Titolo:</strong> ${item.Titolo}</p>
+            <p><strong>Creato:</strong> ${item.Creato}</p>
+            <p><strong>Posizione:</strong> ${item.Posizione}</p>
+            <p><strong>Brano:</strong> ${item.Brano}</p>
+        </div>
+
+        <hr>
+
+        <div class="info-section">
+            <h4>Altre informazioni</h4>
+            <p><strong>Tipo foto:</strong> ${item["Tipo foto"] || "Normale"}</p>
+            <p><strong>Piattaforma:</strong> ${item.Piattaforma}</p>
+        </div>
+    `;
+
+    modal.style.display = "block";
+    document.body.classList.add('modal-open');
+};
+
+const CHIAVE_ORDINE_GTA5 = 'videolocci_gta5_ordine_recente_prima';
+
+function leggiOrdineGTA5Salvato() {
+    try {
+        const valore = localStorage.getItem(CHIAVE_ORDINE_GTA5);
+        return valore === 'true';
+    } catch (e) {
+        return false;
+    }
+}
+
+function salvaOrdineGTA5(recentePrima) {
+    try {
+        localStorage.setItem(CHIAVE_ORDINE_GTA5, recentePrima ? 'true' : 'false');
+    } catch (e) {
+        
+    }
 }
 
 loadGallery();
